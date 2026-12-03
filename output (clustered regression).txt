@@ -1,0 +1,70 @@
+
+=== Naive pooled logit (ignores clustering) - do NOT report ===
+                                      b     SE      p     OR  OR_lo  OR_hi
+Intercept                        -0.132  0.087  0.129  0.876  0.739  1.039
+C(category, Treatment('A'))[T.B]  0.706  0.097  0.000  2.025  1.674  2.451
+C(category, Treatment('A'))[T.C] -0.123  0.092  0.182  0.884  0.738  1.059
+experience                        0.651  0.093  0.000  1.918  1.599  2.301
+age_z                             0.104  0.046  0.022  1.110  1.015  1.214
+fl_z                              0.010  0.039  0.806  1.010  0.935  1.090
+
+=== Logit, cluster-robust SEs (cluster = participant) ===
+                                      b     SE      p     OR  OR_lo  OR_hi
+Intercept                        -0.132  0.145  0.362  0.876  0.660  1.164
+C(category, Treatment('A'))[T.B]  0.706  0.128  0.000  2.025  1.577  2.601
+C(category, Treatment('A'))[T.C] -0.123  0.157  0.433  0.884  0.651  1.202
+experience                        0.651  0.160  0.000  1.918  1.403  2.622
+age_z                             0.104  0.077  0.176  1.110  0.954  1.291
+fl_z                              0.010  0.066  0.884  1.010  0.887  1.149
+
+=== GEE logit, exchangeable, robust SEs ===
+                                      b     SE      p     OR  OR_lo  OR_hi
+Intercept                        -0.127  0.143  0.374  0.880  0.665  1.166
+C(category, Treatment('A'))[T.B]  0.705  0.127  0.000  2.025  1.578  2.597
+C(category, Treatment('A'))[T.C] -0.123  0.156  0.432  0.884  0.651  1.201
+experience                        0.639  0.157  0.000  1.894  1.394  2.575
+age_z                             0.115  0.075  0.125  1.122  0.969  1.300
+fl_z                              0.007  0.065  0.918  1.007  0.886  1.144
+Estimated within-person correlation: 0.111
+
+=== Mixed logit, random intercept (VB) ===
+                          Binomial Mixed GLM Results
+===============================================================================
+                                 Type Post. Mean Post. SD   SD  SD (LB) SD (UB)
+-------------------------------------------------------------------------------
+Intercept                           M    -0.1509   0.0410                      
+C(category, Treatment('A'))[T.B]    M     0.7965   0.0758                      
+C(category, Treatment('A'))[T.C]    M    -0.1399   0.0687                      
+experience                          M     0.7385   0.0527                      
+age_z                               M     0.1131   0.0406                      
+fl_z                                M     0.0019   0.0431                      
+pid                                 V    -0.2352   0.0502 0.790   0.715   0.874
+===============================================================================
+Parameter types are mean structure (M) and variance structure (V)
+Variance parameters are modeled as log standard deviations
+
+=== GEE + confidence (sensitivity only) ===
+                                      b     SE      p     OR  OR_lo  OR_hi
+Intercept                        -0.199  0.153  0.193  0.819  0.607  1.106
+C(category, Treatment('A'))[T.B]  0.795  0.129  0.000  2.215  1.720  2.853
+C(category, Treatment('A'))[T.C] -0.119  0.156  0.445  0.888  0.653  1.205
+experience                        0.729  0.166  0.000  2.072  1.496  2.872
+age_z                             0.131  0.080  0.101  1.140  0.975  1.332
+fl_z                              0.035  0.079  0.656  1.036  0.887  1.209
+confidence_z                     -0.243  0.070  0.000  0.784  0.684  0.899
+
+=== GEE with experience x category interaction ===
+                                                 b     SE  ...  OR_lo  OR_hi
+Intercept                                   -0.373  0.185  ...  0.479  0.990
+C(category, Treatment('A'))[T.B]             0.902  0.201  ...  1.663  3.657
+C(category, Treatment('A'))[T.C]             0.419  0.267  ...  0.901  2.565
+experience                                   1.050  0.241  ...  1.783  4.580
+experience:C(category, Treatment('A'))[T.B] -0.313  0.263  ...  0.436  1.225
+experience:C(category, Treatment('A'))[T.C] -0.880  0.326  ...  0.219  0.786
+age_z                                        0.113  0.075  ...  0.966  1.297
+fl_z                                         0.007  0.066  ...  0.885  1.147
+
+[8 rows x 6 columns]
+
+Observations: 2970, participants: 198
+Base rate of risky choice: 0.608
